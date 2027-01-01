@@ -1,17 +1,13 @@
-# VERSION — SiteWebPerso-Security
+# 📌 VERSION — SiteWebPerso-Security
 
-## Version actuelle
+![Version](https://img.shields.io/badge/version-v1.1.0-0969da)
+
+## ✅ Version actuelle
+- [x] **v1.1.0** — Scanners avancés, dashboard web, badges (2027-01-01)
 - [x] v1.0.0 — Structure complète opérationnelle
 
-## Détails version
-- [x] Architecture du dépôt finalisée
-- [x] Modules sécurité actifs (scanners, configs, tests, rapports)
-- [x] Audits automatisés intégrés
-- [x] CI/CD sécurité fonctionnel
-- [x] Monitoring avancé en place
-- [x] Dashboards sécurité ajoutés
+## 🔭 Prochaines versions
+- [ ] v1.2.0 — Multi-environnements dev/test/prod, alerting webhook
+- [ ] v2.0.0 — SOC minimal, corrélation, scoring de risque
 
-## Prochaines versions
-- [ ] v1.1.0 — Scripts avancés + dashboards web
-- [ ] v1.2.0 — Intégration multi‑environnements (dev/test/prod)
-- [ ] v2.0.0 — SOC complet + alerting temps réel
+> 📜 Détails : [CHANGELOG.md](CHANGELOG.md) · 🧭 [ROADMAP.md](ROADMAP.md)
