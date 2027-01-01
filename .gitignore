@@ -1,0 +1,18 @@
+# 🔐 Secrets — jamais versionnés
+.env
+.env.*
+*.pem
+*.key
+*.p12
+credentials.json
+
+# 📊 Rapports de scan locaux
+reports/
+*.log
+
+# 🖥️ Système / éditeurs
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+__pycache__/
