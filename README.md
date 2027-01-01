@@ -63,7 +63,7 @@ flowchart LR
 | [`docs/`](docs/README.md) | 📚 Guides + Pages |
 | [`security/`](security/README.md) | 🛡️ Politiques |
 | [`tests/`](tests/README.md) | 🧪 Tests |
-| [`.github/`](.github/README.md) | 🤖 Automatisation |
+| [`.github/`](.github/AUTOMATION.md) | 🤖 Automatisation |
 
 ## 🌐 Écosystème
 
