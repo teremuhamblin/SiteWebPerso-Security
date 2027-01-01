@@ -1,0 +1,17 @@
+name: ✨ Fonctionnalité
+title: "✨ [Feature] "
+description: Proposer une amélioration ou un nouveau scanner
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: besoin
+    attributes:
+      label: Besoin
+      description: Quel problème cela résout-il ?
+    validations: { required: true }
+  - type: textarea
+    id: proposition
+    attributes:
+      label: Proposition
+      description: Solution envisagée, alternatives
+    validations: { required: true }

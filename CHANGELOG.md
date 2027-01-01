@@ -1,26 +1,31 @@
-# CHANGELOG — SiteWebPerso-Security
+# 📜 Changelog — SiteWebPerso-Security
 
-## [v1.0.0] — Release initiale
-- [x] Création structure complète du dépôt
-- [x] Ajout dossiers : audits, cicd, monitoring, modules
-- [x] Ajout scanners : headers, SSL, endpoints
-- [x] Ajout configurations : headers, firewall, rate‑limit
-- [x] Ajout tests automatisés : headers, SSL, endpoints
-- [x] Ajout rapports consolidés
-- [x] Ajout SECURITY_DASHBOARD.md
-- [x] Ajout workflows CI/CD sécurité
-- [x] Ajout VERSION.md et CHANGELOG.md
+Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versions [SemVer](https://semver.org/lang/fr/).
 
-## [v1.1.0] — Prévu
-- [ ] Ajout scripts avancés (scan complet + consolidation)
-- [ ] Ajout dashboard web (SECURITY_CENTER.html)
-- [ ] Ajout badges GitHub sécurité
+## 🚀 [v1.1.0] — 2027-01-01
 
-## [v1.2.0] — Prévu
-- [ ] Intégration multi‑environnements dev/test/prod
-- [ ] Ajout alerting webhook avancé
+### ✨ Ajouté
+- 🚦 `scanner/scan-all.sh` : audit complet en une commande
+- 🌐 Dashboard web publié via GitHub Pages (`docs/index.html`)
+- 🧪 Tests automatisés des scanners (`tests/test-scanners.sh`)
+- 🤖 `.github` complet : CI, CodeQL, Dependabot, templates, CODEOWNERS
+- 🎨 Bannière SVG, badges dynamiques, diagramme Mermaid
+- 📚 README courts dans chaque dossier, SECURITY/CONTRIBUTING/SUPPORT
 
-## [v2.0.0] — Prévu
-- [ ] SOC minimal complet
-- [ ] Corrélation d’événements
-- [ ] Alerting temps réel + scoring de risque
+### 🔧 Modifié
+- 🧪 Scanners avancés : validation, timeouts, scores, codes de sortie
+- 📝 README racine réécrit (≤ 150 lignes), version unifiée v1.1.0
+- 🧱 En-têtes de sécurité durcis (CSP, HSTS preload, COOP/CORP)
+
+### 🐛 Corrigé
+- Typo `config/security-headets.json` → `config/security-headers.json`
+- Version incohérente « v5.0.0 » du README (réel : v1.0.0 → v1.1.0)
+- En-têtes parasites `###### fichier >> markdown` supprimés
+
+## 🌱 [v1.0.0] — Release initiale
+- Scanners headers, SSL et endpoints ; configurations JSON
+- Documentation et structure de base du dépôt
+
+## 🔭 Prévu
+- **v1.2.0** : multi-environnements dev/test/prod, alerting webhook
+- **v2.0.0** : SOC minimal, corrélation d’événements, scoring de risque

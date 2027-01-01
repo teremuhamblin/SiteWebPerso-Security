@@ -1,40 +1,79 @@
-###### README.md >> markdown 
-# SiteWebPerso-Security
+<p align="center"><img src="assets/banner.svg" alt="🛡️ SiteWebPerso-Security" width="100%"></p>
 
-![Security](https://img.shields.io/badge/Security-Center-blue)
-![Audits](https://img.shields.io/badge/Audits-Automatisés-blue)
-![CI/CD](https://img.shields.io/badge/CI%2FCD-Sécurité-blue)
-![Monitoring](https://img.shields.io/badge/Monitoring-Actif-blue)
-![Modules](https://img.shields.io/badge/Modules-Sécurité-blue)
+# 🛡️ SiteWebPerso-Security
 
-Sécurité centralisée pour l’écosystème :
-- SiteWebPerso
-- SiteWebPerso-Client
-- SiteWebPerso-Server
+<p align="center">
+<a href="https://github.com/teremuhamblin/SiteWebPerso-Security/actions/workflows/ci.yml"><img alt="✅ CI" src="https://github.com/teremuhamblin/SiteWebPerso-Security/actions/workflows/ci.yml/badge.svg"></a>
+<a href="https://github.com/teremuhamblin/SiteWebPerso-Security/actions/workflows/codeql.yml"><img alt="🔎 CodeQL" src="https://github.com/teremuhamblin/SiteWebPerso-Security/actions/workflows/codeql.yml/badge.svg"></a>
+<a href="https://github.com/teremuhamblin/SiteWebPerso-Security/releases/latest"><img alt="🚀 Release" src="https://img.shields.io/github/v/release/teremuhamblin/SiteWebPerso-Security?color=2ea44f&label=release"></a>
+<img alt="📌 Version" src="https://img.shields.io/badge/version-v1.1.0-0969da">
+<img alt="🐚 Bash" src="https://img.shields.io/badge/Bash-scanners-4EAA25?logo=gnubash&logoColor=white">
+<a href="LICENSE"><img alt="📄 Licence" src="https://img.shields.io/github/license/teremuhamblin/SiteWebPerso-Security?color=8250df"></a>
+</p>
 
-## État du projet
-- [x] Premiers audits automatisés
-- [x] Intégration CI/CD sécurité
-- [x] Monitoring avancé
-- [x] Modules sécurité opérationnels
-- [x] Badges techniques
+> 🔐 **Centre de sécurité de l’écosystème SiteWebPerso** : scanners Bash testés, configurations durcies, documentation et dashboard web.
 
-![Headers](https://img.shields.io/badge/Scan-Headers-blue)
-![SSL](https://img.shields.io/badge/Scan-SSL-blue)
-![Endpoints](https://img.shields.io/badge/Scan-Endpoints-blue)
-![Firewall](https://img.shields.io/badge/Config-Firewall-blue)
-![RateLimit](https://img.shields.io/badge/Config-RateLimit-blue)
-![Tests](https://img.shields.io/badge/Tests-Automatisés-blue)
-![Reports](https://img.shields.io/badge/Rapports-Consolidés-blue)
+## ✨ Nouveautés v1.1.0
 
-## Dossiers principaux
-- config/ : configurations
-- dashboard/ : centre de contrôle web
-- docs/ : documentations
-- scanner/ : scripts de sécurités
-- security/ : dossier de sécurité
+- 🧪 Scanners avancés : validation d’URL, timeouts, codes de sortie explicites
+- 🚦 `scanner/scan-all.sh` : audit complet en une commande
+- 🌐 Dashboard web publié via **GitHub Pages**
+- ✅ CI et 🔎 CodeQL avec badges dynamiques
+- 🧹 Version unifiée ; typo `security-headets` → `security-headers`
 
->Version : voir `VERSION.md`
-![Version](https://img.shields.io/badge/Version-v5.0.0-blue)
-![Status](https://img.shields.io/badge/Status-Stable-blue)
+## 🚀 Démarrage rapide
 
+```bash
+git clone https://github.com/teremuhamblin/SiteWebPerso-Security.git
+cd SiteWebPerso-Security
+bash scanner/scan-all.sh https://example.com
+```
+
+| Commande | 🎯 Rôle |
+|---|---|
+| `bash scanner/scan-headers.sh <url>` | 🧱 En-têtes HTTP |
+| `bash scanner/scan-ssl.sh <hôte>` | 🔒 Certificat TLS |
+| `bash scanner/scan-endpoints.sh <url>` | 🚪 Endpoints sensibles |
+| `bash scanner/scan-all.sh <url>` | 🚦 Audit complet |
+| `bash tests/test-scanners.sh` | 🧪 Tests locaux |
+
+> ⚠️ N’auditez que vos sites ou ceux autorisés par écrit.
+
+## 🗺️ Architecture
+
+```mermaid
+flowchart LR
+    A[🌐 Site audité] --> B[🚦 scan-all.sh]
+    B --> C[🧱 Headers]
+    B --> D[🔒 TLS]
+    B --> E[🚪 Endpoints]
+    C & D & E --> F[📊 Rapport]
+    G[⚙️ config/] --> B
+    H[🌐 Dashboard Pages] --> I[📚 Docs]
+    J[✅ CI + 🔎 CodeQL] --> K[🚀 Release]
+```
+
+## 📁 Dossiers
+
+| Dossier | Contenu |
+|---|---|
+| [`scanner/`](scanner/README.md) | 🐚 Scripts d’audit |
+| [`config/`](config/README.md) | ⚙️ JSON de durcissement |
+| [`dashboard/`](dashboard/README.md) | 🌐 Centre de contrôle |
+| [`docs/`](docs/README.md) | 📚 Guides + Pages |
+| [`security/`](security/README.md) | 🛡️ Politiques |
+| [`tests/`](tests/README.md) | 🧪 Tests |
+| [`.github/`](.github/README.md) | 🤖 Automatisation |
+
+## 🌐 Écosystème
+
+- 🏠 [SiteWebPerso](https://github.com/teremuhamblin/SiteWebPerso) · 🎨 [Client](https://github.com/teremuhamblin/SiteWebPerso-Client) · 🖥️ [Server](https://github.com/teremuhamblin/SiteWebPerso-Server)
+- 🛠️ [Tools](https://github.com/teremuhamblin/SiteWebPerso-Tools) · 📦 [Assets](https://github.com/teremuhamblin/SiteWebPerso-Assets) · 🤖 [Automation](https://github.com/teremuhamblin/SiteWebPerso-Automation)
+
+## 🤝 Contribuer & sécurité
+
+- 📖 [CONTRIBUTING.md](CONTRIBUTING.md) · 💬 [Discussions](https://github.com/teremuhamblin/SiteWebPerso-Security/discussions) · 🆘 [SUPPORT.md](SUPPORT.md)
+- 🔐 Vulnérabilité : [SECURITY.md](SECURITY.md), jamais en issue publique.
+- 📜 [CHANGELOG.md](CHANGELOG.md) · 🧭 [ROADMAP.md](ROADMAP.md)
+
+<p align="center">🛡️ <b>v1.1.0</b> · Écosystème SiteWebPerso · 📄 MIT</p>
