@@ -22,7 +22,7 @@ jobs:
       run:
         shell: bash
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: 🧪 Tests des scanners
         run: bash tests/test-scanners.sh
   quality:
@@ -30,7 +30,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: 🐚 ShellCheck
         run: shellcheck scanner/*.sh tests/*.sh
       - name: 🧾 Valider les JSON
