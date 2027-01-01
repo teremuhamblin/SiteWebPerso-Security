@@ -1,0 +1,24 @@
+name: 🐛 Bug
+title: "🐛 [Bug] "
+description: Signaler un dysfonctionnement reproductible
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Que se passe-t-il ? (sans secret ni donnée personnelle)
+    validations: { required: true }
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction
+      description: Commande exacte et étapes
+      render: bash
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      placeholder: v1.1.0
+    validations: { required: true }
