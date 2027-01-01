@@ -15,10 +15,16 @@ for s in scanner/*.sh; do bash -n "$s"; check "syntaxe $s" $? 0; done
 # Serveur local sur un dossier vide : aucun endpoint ne doit exister.
 # (Servir la racine du dépôt exposerait /config en 200.)
 tmpdir="$(mktemp -d)"
-python3 -m http.server 18099 --bind 127.0.0.1 --directory "$tmpdir" >/dev/null 2>&1 &
+serve_dir="$tmpdir"
+# Sous Windows/Git Bash, Python attend un chemin Windows (C:\...).
+if command -v cygpath >/dev/null 2>&1; then serve_dir="$(cygpath -w "$tmpdir")"; fi
+python3 -m http.server 18099 --bind 127.0.0.1 --directory "$serve_dir" >/dev/null 2>&1 &
 server=$!
 trap 'kill "$server" 2>/dev/null || true; rm -rf "$tmpdir"' EXIT
-sleep 1
+for _ in 1 2 3 4 5 6 7 8 9 10; do
+  curl -s -o /dev/null --max-time 2 http://127.0.0.1:18099/ && break
+  sleep 1
+done
 out="$(bash scanner/scan-headers.sh http://127.0.0.1:18099/ 2>&1)"; code=$?
 [[ "$out" == *"en-têtes présents"* ]]; check "headers rapport local" $? 0
 check "headers manquants -> 1" "$code" 1
