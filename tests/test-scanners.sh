@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# 🧪 Tests des scanners : validation, serveur local, codes de sortie.
+set -uo pipefail
+cd "$(dirname "${BASH_SOURCE[0]}")/.." || exit 2
+fail=0
+check() { if [[ "$2" -eq "$3" ]]; then echo "✅ $1"; else echo "❌ $1 (attendu $3, obtenu $2)"; fail=1; fi; }
+
+bash scanner/scan-headers.sh >/dev/null 2>&1; check "headers sans URL -> 2" $? 2
+bash scanner/scan-headers.sh "pas-une-url" >/dev/null 2>&1; check "headers URL invalide -> 2" $? 2
+bash scanner/scan-ssl.sh "hôte invalide!" >/dev/null 2>&1; check "ssl hôte invalide -> 2" $? 2
+bash scanner/scan-endpoints.sh >/dev/null 2>&1; check "endpoints sans URL -> 2" $? 2
+bash scanner/scan-all.sh >/dev/null 2>&1; check "scan-all sans URL -> 2" $? 2
+for s in scanner/*.sh; do bash -n "$s"; check "syntaxe $s" $? 0; done
+
+python3 -m http.server 18099 --bind 127.0.0.1 >/dev/null 2>&1 &
+server=$!
+trap 'kill "$server" 2>/dev/null || true' EXIT
+sleep 1
+out="$(bash scanner/scan-headers.sh http://127.0.0.1:18099/ 2>&1)"; code=$?
+[[ "$out" == *"en-têtes présents"* ]]; check "headers rapport local" $? 0
+check "headers manquants -> 1" "$code" 1
+bash scanner/scan-endpoints.sh http://127.0.0.1:18099 >/dev/null 2>&1; check "endpoints absents -> 0" $? 0
+exit "$fail"
