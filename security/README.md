@@ -1,9 +1,9 @@
-# Dossier security/
+# 🛡️ security/ — Politiques par domaine
 
-- [x] Audits automatisés
-- [x] CI/CD sécurité
-- [x] Monitoring avancé
-- [x] Modules de protection
+| Dossier | Rôle |
+|---|---|
+| `security-audit/` | 🔎 Audits automatisés |
+| `security-cicd/` | 🤖 Sécurité CI/CD |
+| `security-monitoring/` | 📡 Monitoring et alertes |
 
-Ce dossier regroupe les éléments essentiels de la sécurité du projet :  
-audits, pipelines, monitoring et modules techniques.
+Politique de signalement : [../SECURITY.md](../SECURITY.md) · Scanners : [../scanner/](../scanner/README.md)
