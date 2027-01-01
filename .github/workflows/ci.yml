@@ -1,0 +1,43 @@
+name: ✅ CI
+on:
+  push:
+    branches: [main, "feat/**"]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    name: 🧪 ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: 🧪 Tests des scanners
+        run: bash tests/test-scanners.sh
+  quality:
+    name: 🧹 Qualité et documentation
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: 🐚 ShellCheck
+        run: shellcheck scanner/*.sh tests/*.sh
+      - name: 🧾 Valider les JSON
+        run: |
+          for f in config/security-headers.json config/firewall-rules.json config/rate-limit.json; do python3 -m json.tool "$f" > /dev/null; done
+      - name: 📏 README racine ≤ 150 lignes
+        run: test "$(wc -l < README.md)" -le 150
+      - name: 🔗 Fichiers requis
+        run: |
+          for f in README.md CHANGELOG.md VERSION.md SECURITY.md CONTRIBUTING.md CODE_OF_CONDUCT.md SUPPORT.md LICENSE assets/banner.svg docs/index.html docs/.nojekyll scanner/scan-all.sh tests/test-scanners.sh .github/dependabot.yml .github/CODEOWNERS; do test -f "$f" || { echo "Manquant: $f"; exit 1; }; done
