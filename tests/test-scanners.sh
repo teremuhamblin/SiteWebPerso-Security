@@ -12,9 +12,12 @@ bash scanner/scan-endpoints.sh >/dev/null 2>&1; check "endpoints sans URL -> 2" 
 bash scanner/scan-all.sh >/dev/null 2>&1; check "scan-all sans URL -> 2" $? 2
 for s in scanner/*.sh; do bash -n "$s"; check "syntaxe $s" $? 0; done
 
-python3 -m http.server 18099 --bind 127.0.0.1 >/dev/null 2>&1 &
+# Serveur local sur un dossier vide : aucun endpoint ne doit exister.
+# (Servir la racine du dépôt exposerait /config en 200.)
+tmpdir="$(mktemp -d)"
+python3 -m http.server 18099 --bind 127.0.0.1 --directory "$tmpdir" >/dev/null 2>&1 &
 server=$!
-trap 'kill "$server" 2>/dev/null || true' EXIT
+trap 'kill "$server" 2>/dev/null || true; rm -rf "$tmpdir"' EXIT
 sleep 1
 out="$(bash scanner/scan-headers.sh http://127.0.0.1:18099/ 2>&1)"; code=$?
 [[ "$out" == *"en-têtes présents"* ]]; check "headers rapport local" $? 0
