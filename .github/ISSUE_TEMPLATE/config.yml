@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 💬 Questions et entraide
+    url: https://github.com/teremuhamblin/SiteWebPerso-Security/discussions
+    about: Posez vos questions dans les Discussions.
+  - name: 🔐 Signaler une vulnérabilité
+    url: https://github.com/teremuhamblin/SiteWebPerso-Security/security/advisories/new
+    about: Signalement privé — jamais en issue publique.
