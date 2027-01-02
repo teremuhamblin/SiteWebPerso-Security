@@ -77,3 +77,10 @@ flowchart LR
 - 📜 [CHANGELOG.md](CHANGELOG.md) · 🧭 [ROADMAP.md](ROADMAP.md)
 
 <p align="center">🛡️ <b>v1.1.0</b> · Écosystème SiteWebPerso · 📄 MIT</p>
+
+## 🧭 Exploitation des scanners en CI
+
+- Traiter tout code de sortie non nul comme un échec d'audit, jamais comme un simple avertissement : la CI doit échouer avant publication.
+- Conserver la sortie complète du scanner en artefact du run pour pouvoir comparer deux audits et prouver la correction.
+- Ne lancer les scanners que sur des URL que l'on possède ou pour lesquelles on dispose d'une autorisation écrite.
+- Après correction d'un en-tête (CSP, HSTS, X-Content-Type-Options), relancer l'audit complet plutôt que le seul contrôle corrigé, les en-têtes interagissant entre eux.
